@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentasi UTS - FinTrack Mobile</title>
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #059669; /* Emerald 600 */
+            --dark: #0f172a;   /* Slate 900 */
+            --light: #f8fafc;
+            --accent: #34d399;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            /* Layout Vertikal (Scroll ke bawah) */
+            height: auto;
+            min-height: 100vh;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+        }
+
+        /* Container utama agar rapi */
+        .container {
+            width: 100%;
+            max-width: 900px;
+            display: flex;
+            flex-direction: column;
+            gap: 50px;
+        }
+
+        /* Styling per Bagian */
+        .section {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            /* Mencegah halaman terpotong jelek saat Print PDF */
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
+        /* Typography */
+        h1 { font-size: 3rem; text-align: center; margin-bottom: 10px; background: linear-gradient(to right, #fff, var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        h2 { font-size: 2rem; color: var(--accent); margin-bottom: 25px; border-bottom: 2px solid var(--primary); padding-bottom: 10px; width: 100%; text-align: center; }
+        p { font-size: 1.1rem; line-height: 1.6; color: #cbd5e1; margin-bottom: 20px; }
+        
+        .highlight { color: var(--accent); font-weight: bold; }
+
+        /* Diagram Boxes */
+        .diagram-row { display: flex; gap: 20px; align-items: center; justify-content: center; flex-wrap: wrap; margin-top: 20px; width: 100%; }
+        .box {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            width: 180px;
+        }
+        .box i { font-size: 1.8rem; margin-bottom: 10px; color: var(--primary); }
+        .box h3 { font-size: 1.1rem; margin-bottom: 5px; }
+        .arrow { font-size: 1.2rem; color: #64748b; }
+
+        /* Component Grid */
+        .comp-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            width: 100%;
+        }
+        .comp-item {
+            background: rgba(5, 150, 105, 0.1);
+            border: 1px solid var(--primary);
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        /* Buttons & Links */
+        .btn-group { display: flex; gap: 15px; margin-top: 20px; justify-content: center; flex-wrap: wrap; }
+        .btn {
+            padding: 10px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            display: flex; align-items: center; gap: 8px;
+            font-size: 0.95rem;
+            transition: opacity 0.2s;
+        }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-outline { border: 2px solid var(--primary); color: var(--primary); }
+        .btn:hover { opacity: 0.8; }
+
+        /* Code Snippet */
+        .code-block {
+            background: #1e293b; padding: 15px; border-radius: 8px; font-family: monospace; text-align: left; border-left: 4px solid var(--accent); font-size: 0.9rem; width: 100%;
+        }
+
+        .split-content {
+            display: flex; gap: 30px; text-align: left; width: 100%;
+        }
+        .split-item {
+            flex: 1; padding: 20px; background: rgba(255,255,255,0.03); border-radius: 10px;
+        }
+
+        /* Khusus Print/PDF Settings */
+        @media print {
+            body { background-color: #fff; color: #000; padding: 0; }
+            .section { 
+                border: 1px solid #ccc; 
+                background: none !important; 
+                color: #000; 
+                page-break-after: always; 
+                margin-bottom: 0;
+                padding: 40px;
+            }
+            .section:last-child { page-break-after: auto; }
+            h1, h2 { -webkit-text-fill-color: initial; color: #000; background: none; }
+            .box, .comp-item, .split-item { border: 1px solid #000; color: #000; background: none !important; }
+            .box i, .arrow { color: #000; }
+            p, li, small, span { color: #000 !important; }
+            
+            /* Hyperlink Styling for Print */
+            a { text-decoration: underline; color: blue !important; }
+            .btn { border: 1px solid #000; color: #000 !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- BAGIAN 1: Judul -->
+        <div class="section">
+            <i class="fa-solid fa-wallet" style="font-size: 4rem; color: var(--primary); margin-bottom: 20px;"></i>
+            <h1>FinTrack Mobile</h1>
+            <p style="font-size: 1.2rem; font-weight: bold;">Aplikasi Pencatatan Keuangan Keluarga<br>(UTS Pemrograman Mobile)</p>
+            <p style="opacity: 0.8;">Muhammad Andyk Maulana - TI-1002240004</p>
+            
+            <div class="btn-group">
+                <a href="https://andyk.servant.my.id/FinTrack-Mobile/" target="_blank" class="btn btn-primary">
+                    <i class="fa-solid fa-globe"></i> Live Demo
+                </a>
+                <a href="https://github.com/muhammadandykmaulana/FinTrack-Mobile" target="_blank" class="btn btn-outline">
+                    <i class="fa-brands fa-github"></i> GitHub Repo
+                </a>
+            </div>
+        </div>
+
+        <!-- BAGIAN 2: Hirarki Activity -->
+        <div class="section">
+            <h2>Hirarki Activity & Intent</h2>
+            <p>Alur perpindahan halaman menggunakan <span class="highlight">Explicit</span> dan <span class="highlight">Implicit</span> Intent.</p>
+            
+            <div class="diagram-row">
+                <div class="box">
+                    <i class="fa-solid fa-hourglass-start"></i>
+                    <h3>Splash Screen</h3>
+                    <small>Launcher (3 Detik)</small>
+                </div>
+                <div class="arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                <div class="box">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    <h3>Login Activity</h3>
+                    <small>Validasi User</small>
+                </div>
+                <div class="arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                <div class="box" style="border-color: var(--accent);">
+                    <i class="fa-solid fa-table-columns"></i>
+                    <h3>Dashboard</h3>
+                    <small>Fragment Home/Dompet</small>
+                </div>
+            </div>
+            
+            <div class="diagram-row" style="margin-top: 30px; border-top: 1px dashed rgba(255,255,255,0.1); padding-top: 20px;">
+                <span style="font-size: 0.8rem; color: #94a3b8; margin-right: 10px;">Dari Login:</span>
+                <div class="arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                <div class="box">
+                    <i class="fa-solid fa-key"></i>
+                    <h3>Lupa Password</h3>
+                    <small class="highlight">Explicit Intent</small>
+                </div>
+                <div class="arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                <div class="box">
+                    <i class="fa-solid fa-earth-asia"></i>
+                    <h3>Web ITTS</h3>
+                    <small class="highlight" style="color: #f472b6;">Implicit Intent</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- BAGIAN 3: Poin A & B -->
+        <div class="section">
+            <h2>Splash & Login Activity</h2>
+            <div class="split-content">
+                <div class="split-item">
+                    <h3 style="color: var(--accent); margin-bottom: 10px;"><i class="fa-solid fa-stopwatch"></i> Poin A: Splash</h3>
+                    <ul style="margin-left: 20px; font-size: 0.95rem; color: #cbd5e1; line-height: 1.8;">
+                        <li>Gambar logo berada di posisi <strong>Center</strong>.</li>
+                        <li>Menggunakan <code>setTimeout</code> (Handler) selama 3 detik.</li>
+                        <li>Otomatis pindah ke Login Activity.</li>
+                    </ul>
+                </div>
+                <div class="split-item">
+                    <h3 style="color: var(--accent); margin-bottom: 10px;"><i class="fa-solid fa-user-lock"></i> Poin B: Login</h3>
+                    <ul style="margin-left: 20px; font-size: 0.95rem; color: #cbd5e1; line-height: 1.8;">
+                        <li><strong>Komponen:</strong> ImageView, TextEdit (User/Pass), Button.</li>
+                        <li><strong>Event:</strong> Tombol Login memvalidasi input -> Masuk Dashboard.</li>
+                        <li><strong>Explicit Intent:</strong> Link "Lupa Kata Sandi" membuka Activity baru.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- BAGIAN 4: Poin C -->
+        <div class="section">
+            <h2>Poin C: Implicit Intent</h2>
+            <p>Pada Activity Lupa Password, terdapat link eksternal yang membuka browser.</p>
+            
+            <div class="code-block">
+                // Implementasi Implicit Intent<br>
+                <span style="color: #c084fc;">const</span> openWeb = () => {<br>
+                &nbsp;&nbsp;<span style="color: #cbd5e1;">// Membuka URL eksternal (situs ITTS)</span><br>
+                &nbsp;&nbsp;window.open(<span style="color: #6ee7b7;">'https://itts.ac.id'</span>, '_blank');<br>
+                }
+            </div>
+
+            <div style="margin-top: 30px;">
+                <i class="fa-solid fa-arrow-down" style="margin-bottom: 10px; display: block;"></i>
+                <div style="padding: 10px 20px; border: 1px solid var(--accent); border-radius: 5px; display: inline-block;">
+                    Tombol "Kunjungi ITTS" -> Browser
+                </div>
+            </div>
+        </div>
+
+        <!-- BAGIAN 5: Poin D -->
+        <div class="section">
+            <h2>Poin D: Dashboard & Komponen UI</h2>
+            <p>Menerapkan <strong>Fragment</strong> (Home/Dompet) dan Input Control lengkap.</p>
+            
+            <div class="comp-grid">
+                <div class="comp-item">TextView</div>
+                <div class="comp-item">ImageView</div>
+                <div class="comp-item">Button</div>
+                <div class="comp-item">TextEdit</div>
+                <div class="comp-item">ToggleButton</div>
+                <div class="comp-item">CheckBox</div>
+                <div class="comp-item">Switch</div>
+                <div class="comp-item">RadioGroup</div>
+                <div class="comp-item">TimePicker</div>
+                <div class="comp-item">DatePicker</div>
+            </div>
+            
+            <p style="margin-top: 20px; font-size: 0.9rem; color: #94a3b8;">
+                *Semua inputan dibaca state-nya untuk melakukan operasi CRUD (Tambah/Edit/Hapus).
+            </p>
+        </div>
+
+        <!-- BAGIAN 6: Penutup -->
+        <div class="section">
+            <h1>Terima Kasih</h1>
+            <p>Aplikasi ini dibuat untuk memenuhi tugas UTS Pemrograman Mobile.</p>
+            
+            <div class="btn-group">
+                <a href="https://andyk.servant.my.id/FinTrack-Mobile/" target="_blank" class="btn btn-primary">
+                    <i class="fa-solid fa-mobile-screen"></i> Buka Aplikasi
+                </a>
+                <a href="https://s.id/demo-uts-mobile-1002240004-ti-mandykm" target="_blank" class="btn btn-outline">
+                    <i class="fa-solid fa-video"></i> Video Demo
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
